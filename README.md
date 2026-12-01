@@ -32,7 +32,7 @@ after an update are handled by the module.
   for, and ready-made sets for a freelancer, a shop, a service company, an association, HR or
   an accountant. Start here to see what Dolibarr can do.
 - [Admin guide](docs/admin-guide.md): install, settings, users and groups, mail, backup,
-  upgrade, troubleshooting.
+  upgrade, migration from NethServer 7, troubleshooting.
 - [User guide](docs/user-guide.md): for the people who work in Dolibarr. Log in, find your way,
   everyday tasks.
 - [Architecture](docs/architecture.md): containers, volumes, timers and actions.
@@ -68,6 +68,7 @@ asks for the company name and country. Then turn on your first modules with the
 - The web install wizard is denied. The module installs and upgrades the database itself.
 - The Websites module needs its own web server setup, which the module does not provide.
 - A cloned instance has no route until you set a new host name.
+- Without the cluster smarthost, Dolibarr sends no mail at all.
 
 ## Testing
 

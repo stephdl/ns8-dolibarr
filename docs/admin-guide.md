@@ -76,7 +76,9 @@ command line:
     api-cli run sync-users --agent module/dolibarr1
 
 Members of `admin_group` get the Dolibarr administrator flag, the other domain users lose it.
-If the domain cannot be read, the flags are kept as they are.
+If the domain cannot be read, the flags are kept as they are. If the group does not exist in
+the domain, every domain user loses the flag and a warning is logged. Local Dolibarr accounts
+are never changed.
 
 A synchronized user has no rights yet. Give them in Dolibarr, per user or with a Dolibarr
 group, from **Users & Groups**.
@@ -90,6 +92,10 @@ never open the session of the local account.
 Dolibarr uses the cluster smarthost settings in SMTP mode. When the smarthost is disabled, the
 module removes the SMTP settings it wrote, and an SMTP server set by hand in Dolibarr is kept.
 The SMTP EHLO uses the Dolibarr host name.
+
+The image has no local mail server. Without the smarthost and without an SMTP server set by
+hand, the module turns off all Dolibarr mails, or every send would fail. They come back when
+the smarthost is enabled again.
 
 ## Scheduled jobs
 
@@ -116,6 +122,40 @@ app stopped during the update runs the upgrade at its next start.
 Renovate opens the image update PRs. MariaDB stays on the 12.3 LTS branch. Only plain `x.y.z`
 Dolibarr tags are proposed, and major upgrades are not merged automatically. The About page
 shows the Dolibarr version next to the module version.
+
+## Migrate from NethServer 7
+
+The NS7 migration tool does not know nethserver-dolibarr, so two scripts move the data.
+They were tested from nethserver-dolibarr 17.0.2 to Dolibarr 24.0.3.
+
+If Dolibarr uses the NS7 users, migrate the account provider first.
+Dolibarr matches its users by login, `uid` for OpenLDAP and `sAMAccountName` for Active Directory.
+NS7 used `cn` with Active Directory, which is the same value for the users created from the NS7 UI.
+A user whose `cn` differs, for example one created with Windows tools, comes back as a new Dolibarr user.
+
+On NS7, download and run the export script.
+It writes the database, the documents, the custom modules and the encryption id into `/root/dolibarr-ns7-export.tar.gz`:
+
+    curl -fsSLo /root/dolibarr-export https://raw.githubusercontent.com/stephdl/ns8-dolibarr/main/ns7/dolibarr-export
+    bash /root/dolibarr-export
+
+Copy the archive to the NS8 node.
+Install the module and configure it from the UI: host name, user domain and the other settings.
+Find the module id, it is also shown on the app page of the UI:
+
+    runagent -l | grep dolibarr
+
+Then import the archive, replace `dolibarr1` with the module id:
+
+    runagent -m dolibarr1 dolibarr-import-ns7 < dolibarr-ns7-export.tar.gz
+
+The import replaces the database and the files, then upgrades the database one major version at a time.
+It refuses an instance that already holds third parties, products or projects, add `--force` to replace them.
+
+After the import, the admin account has its NS7 password.
+Set a new one from the Settings page, the module asks for it.
+Modules in `custom` written for PHP 7.3 may fail on PHP 8, disable them if a page breaks.
+The archive holds the whole database in clear text, delete it on both servers.
 
 ## Troubleshooting
 

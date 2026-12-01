@@ -50,3 +50,12 @@ The `smarthost-changed` and `user-domain-changed` events apply the settings agai
 
 `update-module.d` dumps the database, restarts the services and applies the settings. The
 upgrade scripts of Dolibarr run once when the files are newer than the database.
+Each major version is upgraded in turn: one run across several majors would skip the
+migrations in between.
+
+## Migration from NethServer 7
+
+`ns7/dolibarr-export` runs on NS7 and packs the database, the documents, the custom modules and
+`instance_unique_id` into one archive. `imageroot/bin/dolibarr-import-ns7` loads it into an
+instance, keeps the id so the stored passwords stay readable, and upgrades the database. The
+admin guide has the steps.

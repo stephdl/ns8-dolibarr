@@ -18,7 +18,7 @@ You only see the menus your administrator opened for you. A new account sees alm
 until it gets rights. If a menu you need is missing, ask for the right, not for the admin
 password.
 
-The top menu holds the areas, like Third parties, Commerce, Billing or HRM. The left menu holds
+The top menu holds the areas, like Third parties, Commerce, Billing | Payment or HRM. The left menu holds
 the actions of the area you opened. The search box at the top left finds a customer, an
 invoice or a product from any page.
 
@@ -29,15 +29,15 @@ Most records follow the same life: you create a draft, you validate it, then it 
 - **A quote**: Commerce > New proposal. Pick the customer, add lines, validate, then send it by
   mail from the record. When online signature is turned on, the customer signs it from the
   link in the mail.
-- **An invoice**: Billing > New invoice, or the "Create invoice" button on a quote or an order.
+- **An invoice**: Billing | Payment > New invoice, or the "Create invoice" button on a quote or an order.
   A validated invoice gets its final number and can no longer be changed. Make a credit note
   to fix it.
-- **A leave request**: HRM > New leave request. Your manager gets a mail and approves it.
-- **An expense report**: HRM > New expense report. Add one line per expense and attach the
+- **A leave request**: HRM > Leave > New leave request. Your manager gets a mail and approves it.
+- **An expense report**: HRM > Expense reports > New expense report. Add one line per expense and attach the
   receipt.
-- **Time spent**: Projects > Enter time spent. Fill in the hours per task.
+- **Time spent**: Projects > Time tracking. Fill in the hours per task.
 
-Every record has a Files tab. Drop a file there to keep it with the record.
+Every record has a Linked files tab. Drop a file there to keep it with the record.
 
 ## Language and preferences
 
