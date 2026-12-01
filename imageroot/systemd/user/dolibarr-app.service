@@ -21,8 +21,8 @@ ExecStartPre=-runagent discover-ldap
 ExecStart=/usr/bin/podman run --conmon-pidfile %t/dolibarr-app.pid \
     --cidfile %t/dolibarr-app.ctr-id --cgroups=no-conmon \
     --pod-id-file %t/dolibarr.pod-id --replace -d --name dolibarr-app \
-    --volume dolibarr-documents:/var/www/documents:Z \
-    --volume dolibarr-custom:/var/www/html/custom:Z \
+    --volume dolibarr-documents:/var/www/documents:z \
+    --volume dolibarr-custom:/var/www/html/custom:z \
     --volume %S/dolibarr/ns8-conf.php:/var/www/scripts/before-starting.d/10-ns8-conf.php:ro,z \
     --volume %S/dolibarr/ns8-apache.conf:/etc/apache2/conf-enabled/zz-ns8.conf:ro,z \
     --env NS8_POD_HOSTNAME=${TRAEFIK_HOST} \
