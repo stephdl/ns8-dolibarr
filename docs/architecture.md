@@ -1,0 +1,52 @@
+# Architecture
+
+This page is for those who maintain the module or want to know how it works.
+
+## Containers
+
+One rootless pod, `dolibarr`, holds two containers:
+
+- `dolibarr-app`: the official `dolibarr/dolibarr` image, Apache and PHP. The pod publishes its
+  port 80 on `127.0.0.1` only, Traefik is the single way in.
+- `mariadb-app`: the official `mariadb` image, on the LTS branch.
+
+| Volume | Content |
+| --- | --- |
+| `mysql-data` | MariaDB data |
+| `dolibarr-documents` | Generated and uploaded files, logs. Can sit on an additional disk |
+| `dolibarr-custom` | Extra modules from the Dolistore or your own |
+
+Two files from the module state are mounted read-only into `dolibarr-app`:
+`ns8-conf.php`, run by the image before Apache starts, and `ns8-apache.conf`, which denies the
+web install wizard.
+
+## Settings
+
+`dolibarr-apply-config.service` runs `imageroot/dolibarr/apply-config.php` inside the app
+container. It writes the language, the sender, the smarthost and the LDAP settings into the
+Dolibarr database, and turns on the Scheduled jobs module. It runs at every configuration, app
+start, module update, smarthost change and user domain change. The LDAP bind values come from
+`ldap.env`, written by `discover-ldap` before the app starts.
+
+## Timers
+
+| Unit | When | What |
+| --- | --- | --- |
+| `dolibarr-cron.timer` | every 5 minutes | `cron_run_jobs.php` with the instance cron key |
+| `dolibarr-ldap-sync.timer` | hourly, when `ldap_sync` is on | `sync_users_ldap2dolibarr.php`, then the administrator flags |
+
+## Actions
+
+| Action | Purpose |
+| --- | --- |
+| `create-module` | Random database passwords and `instance_unique_id` in `secrets/` |
+| `configure-module` | Checks, Traefik route, environment, admin password, user domain binding, start |
+| `get-configuration` | Settings for the UI |
+| `sync-users` | Domain users synchronization now |
+| `restore-module` | Loads the database dump, then configures like `clone-module` |
+| `clone-module` | Keeps the settings when the user domain still exists. No Traefik route |
+
+The `smarthost-changed` and `user-domain-changed` events apply the settings again.
+
+`update-module.d` dumps the database, restarts the services and applies the settings. The
+upgrade scripts of Dolibarr run once when the files are newer than the database.
