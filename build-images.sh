@@ -18,7 +18,7 @@ reponame="dolibarr"
 # renovate: datasource=npm packageName=corepack
 corepack_version=0.36.0
 dolibarr_image="docker.io/dolibarr/dolibarr:24.0.4"
-mariadb_image="docker.io/mariadb:12.3.3"
+mariadb_image="docker.io/mariadb:12.3.4"
 
 # Show the Dolibarr version in the About page: the module version does not tell it
 metadata_file="ui/public/metadata.json"
