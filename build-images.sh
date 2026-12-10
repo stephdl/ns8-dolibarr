@@ -16,7 +16,7 @@ repobase="${REPOBASE:-ghcr.io/nethserver}"
 reponame="dolibarr"
 # Node.js 25+ no longer ships Corepack, install it from npm
 # renovate: datasource=npm packageName=corepack
-corepack_version=0.36.0
+corepack_version=0.37.0
 dolibarr_image="docker.io/dolibarr/dolibarr:24.0.4"
 mariadb_image="docker.io/mariadb:12.3.4"
 
