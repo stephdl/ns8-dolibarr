@@ -174,7 +174,8 @@ Check the data is still there
 
 Check the database matches the new release
     Skip If    '${SCENARIO}' != 'update'    scenario is ${SCENARIO}, nothing to update
-    ${version} =    Run SQL    SELECT value FROM llx_const WHERE name = "MAIN_VERSION_LAST_UPGRADE"
+    # Dolibarr writes LAST_UPGRADE only when it migrates the schema: same image version keeps LAST_INSTALL
+    ${version} =    Run SQL    SELECT value FROM llx_const WHERE name IN ("MAIN_VERSION_LAST_UPGRADE", "MAIN_VERSION_LAST_INSTALL") ORDER BY name = "MAIN_VERSION_LAST_UPGRADE" DESC LIMIT 1
     ${files} =    Execute Command    runagent -m ${module_id} podman exec dolibarr-app printenv DOLI_VERSION
     Should Be Equal    ${version}    ${files}
     ${rc} =    Execute Command    runagent -m ${module_id} test -s dolibarr-before-update.sql
