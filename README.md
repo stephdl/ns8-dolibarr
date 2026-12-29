@@ -66,7 +66,8 @@ asks for the company name and country. Then turn on your first modules with the
 - The language, sender, SMTP and LDAP settings are written by the module. A change made in
   Dolibarr is lost at the next configuration.
 - The web install wizard is denied. The module installs and upgrades the database itself.
-- The Websites module needs its own web server setup, which the module does not provide.
+- The Websites module can create and preview sites, but this module cannot publish them on their
+  own domain. That needs a dedicated web server virtual host, which is not provided.
 - A clone, or a restore next to its source, has the same host name as its source. Remove one of
   them, or set a new host name on one of them.
 - A restore, a clone and a move turn Let's Encrypt off. Turn it on again in Settings.
