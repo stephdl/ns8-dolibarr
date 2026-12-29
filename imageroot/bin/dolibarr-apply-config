@@ -98,6 +98,10 @@ def sync_users():
     # LDAP_SYNC only enables the hourly timer.
     if os.getenv("USER_DOMAIN", "") == "":
         return True
+    # Empty while the domain is not in the cluster: users and admin flags stay as they are
+    if not read_envfile("ldap.env"):
+        print(agent.SD_WARNING + "The user domain is not in the cluster, users are not synchronized", file=sys.stderr)
+        return False
     # The local admin keeps its own password even if the domain has an admin user
     proc = subprocess.run(["podman", "exec", "-u", "www-data", "-w", os.path.dirname(SYNC_SCRIPT), "dolibarr-app",
                            "php", SYNC_SCRIPT, "commitiferror", "--excludeuser=admin", "-y"], stdout=sys.stderr)

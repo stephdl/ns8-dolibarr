@@ -213,6 +213,28 @@ Check a user sync without user domain is rejected
     ...    decode_json=${FALSE}    rc_expected=2
     Should Contain    ${output}    user_domain_required
 
+Check a clone is an identical copy without Let's Encrypt
+    # The saved flag only: a real certificate request fails in the CI
+    ${rc} =    Execute Command    runagent -m ${module_id} python3 -c 'import agent; agent.set_env("TRAEFIK_LETS_ENCRYPT", "True")'
+    ...    return_rc=True  return_stdout=False
+    Should Be Equal As Integers    ${rc}  0
+    ${clone} =    Run task    cluster/clone-module    {"module":"${module_id}","node":1,"replace":false}
+    ${source} =    Run task    module/${module_id}/get-configuration    {}
+    ${config} =    Run task    module/${clone}[module_id]/get-configuration    {}
+    Should Be True    ${config}[route_configured]
+    Should Not Be True    ${config}[lets_encrypt]
+    FOR    ${key}    IN    host    user_domain    admin_group    ldap_sync    mail_from    language    admin_password_set
+        Should Be Equal    ${config}[${key}]    ${source}[${key}]    ${key}
+    END
+    FOR    ${id}    IN    ${module_id}    ${clone}[module_id]
+        ${rc} =    Execute Command    runagent -m ${id} systemctl --user is-active dolibarr-app.service mariadb-app.service
+        ...    return_rc=True  return_stdout=False
+        Should Be Equal As Integers    ${rc}  0    ${id} must run
+    END
+    ${rc} =    Execute Command    remove-module --no-preserve ${clone}[module_id]
+    ...    return_rc=True  return_stdout=False
+    Should Be Equal As Integers    ${rc}  0
+
 Take screenshots
     [Tags]    ui
     Import Library    Browser
