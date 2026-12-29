@@ -47,7 +47,7 @@
         },
         "route_configured": {
             "type": "boolean",
-            "description": "False when the instance has no Traefik route, for example after a clone"
+            "description": "False when the instance has no Traefik route, for example a clone made by an older release"
         },
         "user_domain": {
             "type": "string"

@@ -108,8 +108,16 @@ The backup contains a dump of the database, the secrets and the `dolibarr-docume
 `dolibarr-custom` volumes. The secrets include `instance_unique_id`, which encrypts the LDAP,
 SMTP and cron passwords stored in the database: restore and clone keep it.
 
-A cloned instance keeps the host name of its source and gets no Traefik route. Set a new host
-name from the Settings page to make it reachable.
+A restore, a clone and a move give an identical copy: same host name, settings, data and
+passwords. A user domain that is not in the cluster is kept too: only the local accounts log in
+until it comes back, then Dolibarr is configured again with nothing to do.
+
+A clone, or a restore next to a running original, shares the host name with it, and either one
+may answer. Both run their scheduled jobs. Remove one of them, or set a new host name on one of
+them in Settings.
+
+A restore, a clone and a move turn Let's Encrypt off, because the DNS may still point to the old
+node. Turn it on again in Settings when the host name points to the new one.
 
 ## Upgrade
 

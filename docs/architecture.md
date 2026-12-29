@@ -43,10 +43,17 @@ start, module update, smarthost change and user domain change. The LDAP bind val
 | `configure-module` | Checks, Traefik route, environment, admin password, user domain binding, start |
 | `get-configuration` | Settings for the UI |
 | `sync-users` | Domain users synchronization now |
-| `restore-module` | Loads the database dump, then configures like `clone-module` |
-| `clone-module` | Keeps the settings when the user domain still exists. No Traefik route |
+| `restore-module` | Loads the database dump, then runs `configure-module` with the settings of the source, Let's Encrypt off |
+| `clone-module` | Same `configure-module` run, for a clone and for a move |
 
-The `smarthost-changed` and `user-domain-changed` events apply the settings again.
+`configure-module` accepts the host and the user domain already saved, without a check: a copy
+may share the host of its source, and its domain may be missing. A new host used elsewhere, or a
+new domain that is not in the cluster, is refused.
+
+The `smarthost-changed` event applies the settings again. `dolibarr-domain-changed` handles
+`user-domain-changed` and `service-ldap-changed`: an internal domain that comes back sends only
+the second one. It binds the domain, waits for the LDAP proxy, and applies the settings only when
+the LDAP settings are not the same.
 
 `update-module.d` dumps the database, restarts the services and applies the settings. The
 upgrade scripts of Dolibarr run once when the files are newer than the database.
