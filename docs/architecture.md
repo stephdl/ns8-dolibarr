@@ -1,5 +1,7 @@
 # Architecture
 
+**English** · [Français](fr/architecture.md) · [Español](es/architecture.md) · [Italiano](it/architecture.md) · [Deutsch](de/architecture.md)
+
 This page is for those who maintain the module or want to know how it works.
 
 ## Containers

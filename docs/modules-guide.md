@@ -1,5 +1,7 @@
 # Modules guide
 
+**English** · [Français](fr/modules-guide.md) · [Español](es/modules-guide.md) · [Italiano](it/modules-guide.md) · [Deutsch](de/modules-guide.md)
+
 Dolibarr is built from modules. A fresh instance shows only the Users module and the base
 tools. You turn on what you need in **Home > Setup > Modules/Applications**, one switch per
 module. You can turn a module off later: its data stays in the database and comes back when
@@ -56,7 +58,7 @@ Leave these alone, the module sets them for you:
 
 | Module | What it does | For whom |
 | --- | --- | --- |
-| Vendors | Purchase management: needed for the next three. | Buyers |
+| Vendors | Purchase management: needed for the next four. | Buyers |
 | Vendor price requests | Ask several vendors for a price before you buy. | Buyers |
 | Purchase orders | Orders sent to vendors, with approval steps. | Buyers |
 | Vendor invoices | Vendor bills and their payment. | Accountants |
