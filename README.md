@@ -1,5 +1,7 @@
 # ns8-dolibarr
 
+**English** · [Français](README.fr.md) · [Español](README.es.md) · [Italiano](README.it.md) · [Deutsch](README.de.md)
+
 [Dolibarr](https://www.dolibarr.org/) ERP and CRM for [NethServer 8](https://github.com/NethServer/ns8-core).
 Quotes, invoices, customers, stock, projects, leave requests, expense reports, members and much
 more, in one web application. You turn on only the parts you need. Your team logs in with the
@@ -83,7 +85,8 @@ Test the module using the `test-module.sh` script:
 
 The tests are made using [Robot Framework](https://robotframework.org/).
 
-## UI translation
+## Translations
 
-The UI is translated in English, French, Italian, German, Spanish, Portuguese, Brazilian
-Portuguese and Basque, in `ui/public/i18n/<lang>/translation.json`.
+The UI is translated in English, French, Italian, German, Spanish, Portuguese and Basque, in
+`ui/public/i18n/<lang>/translation.json`. This README and the pages of `docs/` are translated
+in French, Spanish, Italian and German, in `README.<lang>.md` and `docs/<lang>/`.
