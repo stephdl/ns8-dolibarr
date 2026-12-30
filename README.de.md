@@ -97,8 +97,7 @@ Die Tests basieren auf [Robot Framework](https://robotframework.org/).
 
 ## Übersetzungen
 
-Die Oberfläche ist in folgende Sprachen übersetzt: Englisch, Französisch, Italienisch,
-Deutsch, Spanisch, Portugiesisch, brasilianisches Portugiesisch und Baskisch, in
-`ui/public/i18n/<lang>/translation.json`. Diese README und die Seiten in `docs/` sind ins
-Französische, Spanische, Italienische und Deutsche übersetzt, in `README.<lang>.md` und
-`docs/<lang>/`.
+Die Oberfläche ist in folgende Sprachen übersetzt: Englisch, Französisch, Italienisch, Deutsch,
+Spanisch, Portugiesisch und Baskisch, in `ui/public/i18n/<lang>/translation.json`. Diese README
+und die Seiten in `docs/` sind ins Französische, Spanische, Italienische und Deutsche
+übersetzt, in `README.<lang>.md` und `docs/<lang>/`.
